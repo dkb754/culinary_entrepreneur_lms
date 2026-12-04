@@ -12,9 +12,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const COHORT = "L1-F2026";
-const LAB4 = Date.UTC(2026, 10, 7);            // Saturday, Nov 7, 2026
-const SEND_ON = LAB4 + 90 * 86400000;          // Feb 5, 2027
+const COHORT = "L1-W2027";
+const LAB4 = Date.UTC(2027, 0, 30);            // Saturday, Jan 30, 2027
+const SEND_ON = LAB4 + 90 * 86400000;          // ~Apr 30, 2027
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info, x-cron-secret",
