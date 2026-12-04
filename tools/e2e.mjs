@@ -267,14 +267,14 @@ const tracker = '#admin-body';
 // ===== 0. content integrity (no browser) =====
 R.section('Course content integrity');
 {
-  const MONTH = { October: 9, November: 10 };
+  const MONTH = { January: 0 };
   const badDow = LEVEL1.days.filter(d => {
     const [m, day] = d.date.split(' ');
-    return new Date(Date.UTC(2026, MONTH[m], Number(day))).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) !== d.dow;
+    return new Date(Date.UTC(2027, MONTH[m], Number(day))).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) !== d.dow;
   });
-  ok(badDow.length === 0, 'every lesson day\'s weekday matches the real 2026 calendar', badDow.map(d => `${d.id}:${d.date}≠${d.dow}`).join(','));
+  ok(badDow.length === 0, 'every lesson day\'s weekday matches the real 2027 calendar', badDow.map(d => `${d.id}:${d.date}≠${d.dow}`).join(','));
   ok(LEVEL1.days.length === 20 && LEVEL1.days.filter(d => d.lab).length === 4, '16 online days + 4 Saturday labs');
-  ok(LEVEL1.days.filter(d => d.lab).map(d => d.short).join() === 'Oct 17,Oct 24,Oct 31,Nov 7', 'labs fall on Oct 17, 24, 31 and Nov 7');
+  ok(LEVEL1.days.filter(d => d.lab).map(d => d.short).join() === 'Jan 9,Jan 16,Jan 23,Jan 30', 'labs fall on Jan 9, 16, 23 and 30');
   ok(QB.w1d4.questions.length === 15 && QB.w1d2.questions.length === 15 && QB.w4d2.questions.length === 20, 'quiz lengths match the lesson plan (Q2 15, Q4 15, Q14 20)');
   ok(LEVEL1.days.filter(d => d.quiz).length === 14 && QUIZ_IDS.every(id => QB[id]), 'all 14 quizzes have a bank entry');
   const badQ = [];
@@ -321,8 +321,8 @@ R.section('Login, page hygiene and student view');
 
   await page.evaluate(() => document.querySelectorAll('.day-card-body').forEach(b => b.classList.add('open')));
   const body = await page.evaluate(() => document.body.innerText + document.body.textContent);
-  ok(/Oct 12/.test(await page.content()), 'cohort dates present');
-  ok(!/April|Spring 2026|Easter|ZZ_LMS/.test(body), 'no leftover Spring-cohort text');
+  ok(/Jan 4/.test(await page.content()), 'cohort dates present');
+  ok(!/April|Spring 2026|Easter|Fall 2026|Oct 12|ZZ_LMS/.test(body), 'no leftover text from an earlier cohort');
   // ---- level list + IBM SkillsBuild (cohort)
   await page.evaluate(() => showPage('programs'));
   const hub = await text(page, '#page-programs');
