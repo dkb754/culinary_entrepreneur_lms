@@ -15,7 +15,7 @@ const BUCKET = "submissions";
 const MAX_BYTES = 25 * 1024 * 1024;
 const PASS_MARK = 70;
 const LEVEL = "L1";
-const COHORT = "L1-F2026"; // rows from any other cohort are archived and reset the first time that student signs in
+const COHORT = "L1-W2027"; // rows from any other cohort are archived and reset the first time that student signs in
 
 // Keep in sync with CURRICULUM in index.html. `krp` = also recorded in student_progress.krp_portfolio.
 const FILE_ASSIGNMENTS: Record<string, { label: string; krp?: string }> = {

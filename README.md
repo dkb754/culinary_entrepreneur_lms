@@ -1,4 +1,4 @@
-# Culinary Coach LMS — Culinary Entrepreneurship I · Level I · Oct 12 – Nov 7, 2026
+# Culinary Coach LMS — Culinary Entrepreneurship I · Level I · Jan 4 – Jan 30, 2027
 
 One static page (`index.html`) + `netlify.toml`. Supabase is the backend. No build step.
 

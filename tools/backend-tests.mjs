@@ -120,7 +120,7 @@ await t('quizzes', async () => {
   const load = await api(aTok, 'load');
   ok(load.status === 200 && load.body.progress && Array.isArray(load.body.settings.published_quizzes), 'load returns the progress object and settings');
   const row = progress(A);
-  ok(row && row.cohort === 'L1-F2026' && row.level === 'L1', 'the first sign-in creates the student row for this cohort at level L1', JSON.stringify(row && { c: row.cohort, l: row.level }));
+  ok(row && row.cohort === 'L1-W2027' && row.level === 'L1', 'the first sign-in creates the student row for this cohort at level L1', JSON.stringify(row && { c: row.cohort, l: row.level }));
   await api(aTok, 'save', { quizzes: { w1d1: { score: 100, correct: 10, total: 10 } } });
   eq(progress(A).quizzes, {}, 'a score for an unpublished quiz is ignored');
   const pub = await api(adminTok, 'admin-set-published', { quiz_id: 'w1d1', published: true });
@@ -261,7 +261,7 @@ await t('misc', async () => {
   // a row left over from an earlier cohort is archived and reset on first sign-in
   sql(`insert into public.student_progress (student_name, quizzes, cohort, level) values ('${C}', '{"w1d1":{"score":100,"passed":true}}', 'OLD-COHORT', 'L1') on conflict (student_name) do update set quizzes = excluded.quizzes, cohort = 'OLD-COHORT'`);
   const cTok = await session('CI-FIXTURE-C'); await api(cTok, 'load'); await api(cTok, 'load');
-  eq(progress(C).cohort, 'L1-F2026', 'a row from an earlier cohort is moved to this cohort on first sign-in');
+  eq(progress(C).cohort, 'L1-W2027', 'a row from an earlier cohort is moved to this cohort on first sign-in');
   eq(progress(C).quizzes, {}, '…and starts clean');
   eq(Number(sql(`select count(*) from public.student_progress_archive where student_name = '${C}'`)), 1, '…and the old data is kept once in the archive table (not duplicated by a second load)');
   const ov = await api(adminTok, 'admin-overview');
